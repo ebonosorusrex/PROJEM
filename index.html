@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HE-HE - Medya Sunucusu</title>
+    <style>
+        /* --- 1. SIFIRLAMA VE TEMEL STİLLER --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body, html {
+            background-color: #141414; /* Netflix siyahı */
+            color: white;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- 2. INTRO KATMANI (DOKUNMA) --- */
+        #intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #000;
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease;
+        }
+
+        #start-btn {
+            padding: 15px 35px;
+            background-color: #079ff0;
+            color: white;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+            z-index: 10001;
+        }
+
+        #introVideo {
+            display: none;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- 3. NAVİGASYON --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 4%;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, transparent 100%);
+            z-index: 1000;
+            transition: background-color 0.5s;
+        }
+
+        .logo {
+            color: #e50914;
+            font-size: 2rem;
+            font-weight: bold;
+            text-decoration: none;
+            margin-right: 25px;
+        }
+
+        .nav-links { display: flex; list-style: none; gap: 20px; font-size: 0.9rem; }
+        .nav-links li { cursor: pointer; color: #e5e5e5; transition: 0.3s; }
+        .nav-links li:hover { color: white; }
+
+        /* --- 4. HERO SECTION (ÖNE ÇIKAN) --- */
+        .hero {
+            height: 85vh;
+            position: relative;
+            background: linear-gradient(to right, #141414 10%, transparent 60%),
+                        url('https://w0.peakpx.com/wallpaper/410/412/HD-wallpaper-plain-black-black.jpg') no-repeat;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 4%;
+        }
+
+        .hero-title { font-size: 4rem; margin-bottom: 15px; max-width: 600px; }
+        .hero-desc { font-size: 1.2rem; max-width: 500px; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+
+        .btn-play {
+            padding: 10px 25px;
+            background-color: white;
+            color: black;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        /* --- 5. FİLM SATIRLARI --- */
+        .row {
+            padding: 20px 0 20px 4%;
+            margin-top: -50px; /* Hero'nun üzerine biraz çıkması için */
+            position: relative;
+            z-index: 5;
+        }
+
+        .row-title { font-size: 1.4rem; margin-bottom: 10px; font-weight: bold; }
+
+        .video-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 8px;
+            padding: 20px 0;
+            scrollbar-width: none;
+        }
+        .video-container::-webkit-scrollbar { display: none; }
+
+        .video-card {
+            flex: 0 0 280px;
+            aspect-ratio: 16/9;
+            background-color: #222;
+            border-radius: 4px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .video-card:hover { transform: scale(1.1); z-index: 100; }
+
+        .video-card video { width: 100%; height: 100%; object-fit: cover; }
+
+        .video-label {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            font-size: 0.8rem;
+            background: rgba(0,0,0,0.6);
+            padding: 2px 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="intro-overlay">
+        <button id="start-btn" onclick="startApp()">İZLEMEYE BAŞLA</button>
+        <video id="introVideo" playsinline>
+            <source src="K.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <header class="hero">
+        <h1 class="hero-title">Sistem Ağ Temelleri</h1>
+        <p class="hero-desc">Bu proje, bir yerel ağ üzerindeki medya akış (streaming) protokollerini ve istemci-sunucu mimarisini anlamak amacıyla tasarlanmıştır.</p>
+        <div>
+        </div>
+    </header>
+
+    <section class="row">
+        <h2 class="row-title">Senin İçin Seçilenler</h2>
+        <div class="video-container">
+            <div class="video-card">
+                <video controls><source src="videolarim/film1.mp4" type="video/mp4"></video>
+                <div class="video-label">If Eucerin Was Charged For His Crimes</div>
+            </div>
+            <div class="video-card">
+                <video controls><source src="videolarim/film2.mp4" type="video/mp4"></video>
+                <div class="video-label">Obje Tembel 1- Türkçe Dublaj</div>
+            </div>
+            <div class="video-card">
+                <video controls><source src="videolarim/film3.mp4" type="video/mp4"></video>
+                <div class="video-label">Obje Tembel 2- Türkçe Dublaj</div>
+            </div>
+            <div class="video-card">
+                <video controls><source src="videolarim/film4.mp4" type="video/mp4"></video>
+                <div class="video-label">ONAF 1 No Cameras Verified</div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Intro Kontrolü
+        function startApp() {
+            const video = document.getElementById('introVideo');
+            const btn = document.getElementById('start-btn');
+            const overlay = document.getElementById('intro-overlay');
+
+            btn.style.display = 'none';
+            video.style.display = 'block';
+            video.play();
+
+            video.onended = function() {
+                overlay.style.opacity = '0';
+                setTimeout(() => {
+                    overlay.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }, 800);
+            };
+        }
+
+        // Navbar Kaydırma Efekti
+        window.onscroll = function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.style.backgroundColor = "#141414";
+            } else {
+                nav.style.backgroundColor = "transparent";
+            }
+        };
+    </script>
+</body>
+</html>

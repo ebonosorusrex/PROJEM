@@ -1,0 +1,28 @@
+/* Başlangıç Butonu Tasarımı ve Animasyonu */
+#start-btn {
+    padding: 18px 45px;
+    background-color: #e50914; /* Netflix Kırmızısı */
+    color: white;
+    border: none;
+    font-size: 1.4rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    z-index: 10001;
+    
+    /* Animasyonun yumuşak olması için transition şart */
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.3s ease;
+    box-shadow: 0 0 25px rgba(229, 9, 20, 0.5);
+}
+
+/* Üzerine gelince (Hover) büyüme efekti */
+#start-btn:hover {
+    transform: scale(1.15); /* %15 oranında büyür */
+    background-color: #f40612; /* Biraz daha parlak kırmızı */
+    box-shadow: 0 0 35px rgba(229, 9, 20, 0.8); /* Parlamayı artırır */
+}
+
+/* Tıklandığında küçük bir basılma efekti */
+#start-btn:active {
+    transform: scale(0.95);
+}
